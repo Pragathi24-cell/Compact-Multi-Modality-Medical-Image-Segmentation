@@ -31,9 +31,60 @@ jobs:
         run: |
           python predict_liver_samples.py --device cpu
 
-      - name: Generate segmentation figures and graphs
+      - name: Generate segmentation figures
         run: |
           python visualize_liver_results.py
+
+      - name: Display BAMONet performance summary
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import csv
+
+          with open("sample_predictions/sample_summary.json") as f:
+              data = json.load(f)
+
+          metrics = data["mean_metrics_percentage"]
+          labels = {
+              "dice": "Dice Coefficient",
+              "iou": "IoU",
+              "acc": "Accuracy",
+              "precision": "Precision",
+              "recall": "Recall",
+              "f1": "F1-score"
+          }
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("# BAMONet Liver Segmentation Results\n\n")
+              f.write("## Experimental Configuration\n\n")
+              f.write(f"- Images processed: {data['number_of_pairs']}\n")
+              f.write(f"- Threshold: {data['threshold']}\n")
+              f.write("- Execution: Pretrained model inference\n")
+              f.write("- Retraining: Not required\n\n")
+
+              f.write("## Overall Performance Metrics\n\n")
+              f.write("| Metric | Result (%) |\n")
+              f.write("|---|---:|\n")
+
+              for key, label in labels.items():
+                  f.write(f"| {label} | {metrics[key]:.4f} |\n")
+
+              f.write("\n## Individual Image Results\n\n")
+              f.write("| Image | Dice (%) | IoU (%) | Accuracy (%) |\n")
+              f.write("|---|---:|---:|---:|\n")
+
+              with open("sample_predictions/sample_metrics.csv") as c:
+                  for row in csv.DictReader(c):
+                      f.write(
+                          f"| {row['image']} | "
+                          f"{float(row['dice'])*100:.4f} | "
+                          f"{float(row['iou'])*100:.4f} | "
+                          f"{float(row['acc'])*100:.4f} |\n"
+                      )
+
+              f.write("\nThese are demonstration sample results, not full manuscript test results.\n")
+          PY
 
       - name: Upload prediction results
         uses: actions/upload-artifact@v4
