@@ -112,6 +112,27 @@ The generated outputs are available in:
 - sample_predictions.zip
 - visualization_results.zip
 
+## Qualitative Segmentation Results of BAMONet
+
+The following figures illustrate the liver segmentation
+performance of BAMONet using pretrained model weights.
+
+### Sample 64
+![Segmentation Sample 64](64.png)
+
+### Sample 65
+![Segmentation Sample 65](65.png)
+
+### Sample 66
+![Segmentation Sample 66](66.png)
+
+### Sample 67
+![Segmentation Sample 67](67.png)
+
+### Sample 68
+![Segmentation Sample 68](68.png)
+
+
 These results demonstrate the repeatability of pretrained model inference on representative samples. 
 
 The original code uses an image-index-based split. Patient-level independence must be verified separately.
