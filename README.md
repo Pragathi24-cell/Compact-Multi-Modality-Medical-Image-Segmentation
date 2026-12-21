@@ -81,7 +81,38 @@ The original training script contains local dataset paths that must be updated b
 
 The included 50 image-mask pairs are provided for demonstration. Their membership in the original test partition has not been verified.
 
-Full experimental reproduction requires access to the original datasets, preprocessing procedures, partition information, and experimental settings.
+
+## Sample Prediction Results
+
+The pretrained BAMONet model was evaluated on 50 matched liver image-mask pairs without retraining.
+
+| Metric | Obtained Value (%) |
+|---|---:|
+| Dice Coefficient | 94.9522 |
+| IoU | 90.5887 |
+| Accuracy | 99.1969 |
+| Precision | 93.9408 |
+| Recall | 96.2428 |
+| F1-score | 94.9522 |
+
+Two independent executions using the same saved model and sample dataset produced identical metrics to four decimal places.
+
+## Visualization of Segmentation Results
+
+After executing the prediction script, run:
+
+```bash
+python visualize_liver_results.py
+```
+
+The visualization script generates performance graphs, segmentation comparisons, ground-truth masks, predicted masks, and segmentation overlays.
+
+The generated outputs are available in:
+
+- sample_predictions.zip
+- visualization_results.zip
+
+These results demonstrate the repeatability of pretrained model inference on representative samples. 
 
 The original code uses an image-index-based split. Patient-level independence must be verified separately.
 
